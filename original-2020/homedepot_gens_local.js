@@ -136,10 +136,10 @@ async function first_request() {
     var jar = request.jar();
     var options = {
         'method': 'GET',
-        'url': 'https://www.homedepot.com/public/1c2936904no201d56f0af65ce8038a3',
+        'url': 'https://www.ae.com/resources/1b92be241drn178dc6bc1d709ca46451',
         jar,
         'headers': {
-          'authority': 'www.homedepot.com',
+          'authority': 'www.ae.com',
           'pragma': 'no-cache',
           'cache-control': 'no-cache',
           'user-agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/85.0.4183.102 Safari/537.36',
@@ -148,7 +148,7 @@ async function first_request() {
           'sec-fetch-site': 'same-origin',
           'sec-fetch-mode': 'no-cors',
           'sec-fetch-dest': 'script',
-          'referer': 'https://www.homedepot.com/',
+          'referer': 'https://www.ae.com/',
           'accept-language': 'en-US,en;q=0.9'
         }
       };
@@ -234,7 +234,7 @@ async function run_all(values1, indexxx) {
     var innerHeight = values[random_for_collector_data]['innerHeight']
     var outerWidth = values[random_for_collector_data]['outerWidth']
     var userAgent = values[random_for_collector_data]['navigator']['userAgent']
-    var cookie = jar._jar.store.idx['homedepot.com']['/']['_abck'].value
+    var cookie = jar._jar.store.idx['ae.com']['/']['_abck'].value
     var ending = await make_sensor(cookie, indexxx, jar, mr, np, rCFP_array, fmh, fmz, ssh, wv, wr, weh, wl, canvas1, canvas2, availWidth, availHeight, width, height, innerHeight, innerWidth, outerWidth, userAgent)     
     return new Promise(function(resolve, reject) {
         resolve(ending)
@@ -270,7 +270,7 @@ async function make_sensor(cookie, indexxx, jar, mr, np, rCFP_array, fmh, fmz, s
             l: 'PiZtE',
             u: funcs.jrs(start_ts),
         
-            ver: "1.64",
+            ver: "1.65",
             o9e: funcs.o9(Date.now() % 1e7),
             n: Abck.gd(Date.now(), Date.now() % 1e7, userAgent, {
             availWidth: availWidth,
@@ -282,8 +282,8 @@ async function make_sensor(cookie, indexxx, jar, mr, np, rCFP_array, fmh, fmz, s
             outerWidth: outerWidth,
             }),
             i: 'do_en,dm_en,t_en',
-            c: "0,0,0,1,1215,-1,0;0,-1,0,0,1732,-1,0;0,-1,0,0,1143,-1,0;",
-            informinfo: "0,0,0,1,1215,-1,0;0,-1,0,0,1732,-1,0;0,-1,0,0,1143,-1,0;",
+            c: "",
+            informinfo: "",
             kact: '',
             mact: '',
             tact: '',
@@ -291,7 +291,7 @@ async function make_sensor(cookie, indexxx, jar, mr, np, rCFP_array, fmh, fmz, s
             dmact: '',
             pact: '',
             vcact: '',
-            b: 'https://www.homedepot.com/',
+            b: 'https://www.ae.com/',
             d: '9,1',
         
 
@@ -332,20 +332,20 @@ async function make_sensor(cookie, indexxx, jar, mr, np, rCFP_array, fmh, fmz, s
 
         var options = {
             'method': 'POST',
-            'url': 'https://www.homedepot.com/public/1c2936904no201d56f0af65ce8038a3',
+            'url': 'https://www.ae.com/resources/1b92be241drn178dc6bc1d709ca46451',
             jar,
             'headers': {
-              'authority': 'www.homedepot.com',
+              'authority': 'www.ae.com',
               'pragma': 'no-cache',
               'cache-control': 'no-cache',
               'user-agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/85.0.4183.102 Safari/537.36',
               'content-type': 'text/plain;charset=UTF-8',
               'accept': '*/*',
-              'origin': 'https://www.homedepot.com',
+              'origin': 'https://www.ae.com',
               'sec-fetch-site': 'same-origin',
               'sec-fetch-mode': 'cors',
               'sec-fetch-dest': 'empty',
-              'referer': 'https://www.homedepot.com/',
+              'referer': 'https://www.ae.com/',
               'accept-language': 'en-US,en;q=0.9',
               'dnt': '1'
             },
@@ -357,15 +357,16 @@ async function make_sensor(cookie, indexxx, jar, mr, np, rCFP_array, fmh, fmz, s
             if (error) {
                 console.log(error)
             } else {
-                var final_cookie = jar._jar.store.idx['homedepot.com']['/']['_abck'].value
+                var final_cookie = jar._jar.store.idx['ae.com']['/']['_abck'].value
                 if (final_cookie.includes('==')) {
+                    console.log('\x1b[31m', `[Cookie ${indexxx}]Invalid`)
+
+                } else {
                     console.log("\x1b[32m", `[Cookie ${indexxx}]Valid`)
                     var manstr = final_cookie + '\n'
                     fs.appendFile('exportedcookies.txt', manstr, (err) => {
                         if (err) throw err;
                     });
-                } else {
-                    console.log('\x1b[31m', `[Cookie ${indexxx}]Invalid`)
                 }
             }})
 
