@@ -1,0 +1,7 @@
+node_modules/
+.DS_Store
+finished_data.json
+mr.txt
+proxies.txt
+sensor_datas.txt
+exportedcookies.txt
