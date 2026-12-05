@@ -24,13 +24,13 @@ This repo is just a bare-bones slice of that work without the TLS layer, API, pr
 
 ## In hindsight
 
-Looking back at the 2020 code, there are plenty of rough shortcuts: `start_ts` stamped once at startup, static `fp` values, and only ever sending the `9,1` fingerprint round, to name just a few.
+Looking back at the 2020 code, there are plenty of rough shortcuts: `start_ts` stamped once at startup, a few hardcoded browser properties, and only ever sending the `9,1` fingerprint round, to name just a few.
 
 While the generator passed reliably at scale, I'd handle those dynamically if I were building this today. I've left the logic untouched in the refactor to keep exact parity with the original scripts.
 
 ## What changed in the refactor
 
-The 2020 code worked and ran at scale, but it reads like a teenager teaching himself JavaScript in real time. The refactor keeps the logic and the exact output, and fixes the structure:
+The 2020 code worked and ran at scale, but the structure was messy. The refactor keeps the logic and the exact output, and fixes the structure:
 
 - **One shared `buildSensor` instead of a copy per site:** The old builder was copy-pasted into a separate script for each site and took 22 positional arguments; now it's a single function that takes a device `profile` and a `target` config, so adding a site is a config entry, not another file.
 
